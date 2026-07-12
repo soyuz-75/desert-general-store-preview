@@ -9,6 +9,51 @@ None of it requires rebuilding the site — most are settings and content blocks
 
 ---
 
+## 0. How to add this to your live Lightspeed site
+
+**Important mental model:** this example site is a set of plain HTML files. You do **not** upload these files
+as your Lightspeed site — Lightspeed is a hosted, theme-based builder, so instead you **recreate this content
+and structure inside Lightspeed's editor**, using the files as the exact blueprint (copy, layout, links, SEO
+text). Think of `example-site/` as the design spec, not a drop-in replacement.
+
+There are two routes, and most people use a mix:
+
+### Route A — In the Lightspeed editor (no code, recommended for you)
+This covers ~80% of the preview and needs no developer.
+1. **New pages** (Desert Hats, Wholesale, Events): in Lightspeed go to the page/navigation manager
+   (often **Design → Navigation** or the **Pages/Content** area), **add a page**, give it a name and URL
+   slug (`/desert-hats`, `/wholesale`, `/events`), then add it to the top menu. Repeat for each.
+2. **Build each page from content blocks:** open the page in **Design → Customize** and add blocks that
+   match the preview — a **cover/hero** (image + heading + buttons), **text + image** rows (Our Story,
+   Desert Hats styles, wholesale lines), an **image gallery** (the shop/hat grid), a **call-to-action**
+   (newsletter, wholesale email button), and a **map/location** block (Visit). Paste in the copy from the
+   matching `.html` file.
+3. **Set each page's SEO** (title tag + meta description) in that page's **SEO / Page settings** — use the
+   exact text from Section 1 below and the `<title>`/`<meta description>` at the top of each `.html` file.
+4. **Fill product alt text + descriptions** in **Products**, per Section 5.
+5. **Add apps** from the Lightspeed app store for **reviews** and **rich snippets/schema** (Section 3 & 6).
+
+### Route B — Custom code (for the finishing touches)
+A few things the visual editor can't do — mainly the **JSON-LD structured data** (LocalBusiness, Product,
+Festival) — go in as code:
+- In **Design → Customize → Edit code** (or a **"Custom HTML"** block), paste the `<script type="application/ld+json">`
+  blocks from the preview's `<head>` into your theme header. Fill in your real phone number.
+- Any custom layout/spacing you want beyond the blocks can go in the theme's custom CSS.
+- If you'd rather hand this off: **give a Lightspeed developer this GitHub repo** — it's a complete,
+  unambiguous spec (pages, copy, links, SEO, schema). That turns a vague "make my site better" into a
+  fixed-scope job.
+
+### A safe way to work
+- Lightspeed keeps your current theme live while you edit. Where possible **duplicate your theme** first and
+  build on the copy, or build the new pages as **unpublished/hidden** until they're ready, then publish.
+- Do it in the priority order in the rest of this document — titles/meta and Google Business Profile first.
+
+> Reminder: some things in the preview are placeholders you must swap for real values in Lightspeed — your
+> **phone number**, real **product prices**, and photos for the **festival**, **French chore jackets** and
+> **desert men's shirts** (files `assets/festival.jpg`, `assets/chore-jacket.jpg`, `assets/mens-shirt.jpg`).
+
+---
+
 ## 1. Fix the page titles & meta descriptions (fastest SEO win)
 
 Your homepage title today is just **"Gift shop near Joshua Tree"** with a generic description. Titles and

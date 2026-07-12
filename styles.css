@@ -199,6 +199,43 @@ img { max-width: 100%; display: block; }
 .chip { border: 1px solid var(--line); background:#fff; color: var(--ink); border-radius: 999px; padding: 8px 18px; font-weight: 600; font-size: .9rem; cursor: pointer; }
 .chip.is-active, .chip:hover { background: var(--terracotta); color:#fff; border-color: var(--terracotta); }
 
+/* Event announcement ribbon */
+.event-ribbon { display:block; text-align:center; background:var(--sand-3); color:var(--ink); border-bottom:1px solid var(--line); padding:12px 16px; font-size:.92rem; font-weight:600; }
+.event-ribbon:hover { background:var(--sand-2); text-decoration:none; }
+.event-ribbon strong { color:var(--terracotta); }
+
+/* Press callout (LA Times extract) */
+.press-callout { border-left:4px solid var(--terracotta); background:#fff; padding:18px 22px; border-radius:0 8px 8px 0; margin:20px 0; box-shadow:var(--shadow); }
+.press-callout .src { display:block; text-transform:uppercase; letter-spacing:.12em; font-size:.7rem; font-weight:700; color:var(--terracotta); margin-bottom:8px; }
+.press-callout p { font-family:var(--serif); font-style:italic; margin:0 0 10px; }
+.pron { font-family:var(--sans); font-style:italic; font-size:.92rem; color:var(--taupe); font-weight:400; }
+
+/* Hat styles grid (desert-hats page) */
+.hatstyles { display:grid; grid-template-columns:repeat(4,1fr); gap:22px; margin-top:8px; }
+.hatstyle { background:#fff; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; }
+.hatstyle img { aspect-ratio:1/1; object-fit:cover; width:100%; }
+.hatstyle .h { padding:14px 16px 18px; }
+.hatstyle h3 { margin:0 0 4px; }
+.hatstyle p { margin:0; color:var(--taupe); font-size:.92rem; }
+
+/* Feature list (why it sells) */
+.feature-list { list-style:none; padding:0; margin:0; display:grid; gap:12px; }
+.feature-list li { padding-left:28px; position:relative; }
+.feature-list li::before { content:"✦"; position:absolute; left:0; color:var(--terracotta); }
+
+/* Wholesale rows */
+.wholesale-row { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; padding:44px 0; border-bottom:1px solid var(--line); }
+.wholesale-row:last-child { border-bottom:0; }
+.wholesale-row.reverse .ws-media { order:2; }
+.wholesale-row img, .ws-placeholder { border-radius:var(--radius); box-shadow:var(--shadow); width:100%; }
+.ws-placeholder { aspect-ratio:4/3; background:var(--sand-3); display:flex; align-items:center; justify-content:center; text-align:center; color:var(--taupe); font-size:.9rem; padding:20px; border:1px dashed var(--taupe-light); }
+.ws-terms { display:inline-block; background:var(--sand-2); border-radius:8px; padding:10px 16px; font-weight:700; color:var(--ink); margin:6px 0 14px; font-size:.92rem; }
+@media (max-width:900px){ .hatstyles{grid-template-columns:repeat(2,1fr);} .wholesale-row{grid-template-columns:1fr;gap:22px;} .wholesale-row.reverse .ws-media{order:0;} }
+
+/* Past events */
+.past .event-row { opacity:.62; }
+.past-badge { display:inline-block; background:var(--taupe-light); color:#fff; font-size:.66rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; padding:3px 9px; border-radius:999px; }
+
 /* Interior page hero (events) */
 .page-hero {
   position: relative; color: #fff; padding: 96px 0;
